@@ -1,0 +1,393 @@
+import type { AIModel, SubscriptionPlan, FAQ, ChatConversation, Prompt, Notification } from '@/types';
+
+export const AI_MODELS: AIModel[] = [
+  {
+    id: 'nova-pro',
+    name: 'Nova Pro',
+    description: 'Our most capable model for complex tasks',
+    icon: '✦',
+    maxTokens: 128000,
+    supportsVision: true,
+    supportsStreaming: true,
+    isPremium: false,
+  },
+  {
+    id: 'nova-fast',
+    name: 'Nova Fast',
+    description: 'Optimized for speed and efficiency',
+    icon: '⚡',
+    maxTokens: 64000,
+    supportsVision: false,
+    supportsStreaming: true,
+    isPremium: false,
+  },
+  {
+    id: 'nova-vision',
+    name: 'Nova Vision',
+    description: 'Advanced image understanding and analysis',
+    icon: '👁',
+    maxTokens: 128000,
+    supportsVision: true,
+    supportsStreaming: true,
+    isPremium: true,
+  },
+  {
+    id: 'nova-code',
+    name: 'Nova Code',
+    description: 'Specialized for code generation and review',
+    icon: '⟨/⟩',
+    maxTokens: 96000,
+    supportsVision: false,
+    supportsStreaming: true,
+    isPremium: true,
+  },
+];
+
+export const PRICING_PLANS: SubscriptionPlan[] = [
+  {
+    id: 'free',
+    name: 'Free',
+    price: 0,
+    interval: 'monthly',
+    features: [
+      '50 messages per day',
+      'Nova Fast model access',
+      'Basic prompt library',
+      'Community support',
+      '5 saved conversations',
+    ],
+    tokensPerDay: 50000,
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    price: 20,
+    interval: 'monthly',
+    features: [
+      'Unlimited messages',
+      'All Nova models access',
+      'Advanced prompt library',
+      'Priority support',
+      'Unlimited saved conversations',
+      'File uploads & analysis',
+      'Custom instructions',
+      'API access',
+    ],
+    isPopular: true,
+    tokensPerDay: Infinity,
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    price: 49,
+    interval: 'monthly',
+    features: [
+      'Everything in Pro',
+      'Custom model fine-tuning',
+      'Dedicated support channel',
+      'SSO & SAML',
+      'Advanced analytics',
+      'Team collaboration',
+      'Custom integrations',
+      'SLA guarantee',
+    ],
+    tokensPerDay: Infinity,
+  },
+];
+
+export const FAQ_ITEMS: FAQ[] = [
+  {
+    question: 'What makes Nova AI different from other AI assistants?',
+    answer: 'Nova AI combines cutting-edge language models with a beautifully designed interface, offering unmatched speed, accuracy, and user experience. Our proprietary models are trained on diverse, high-quality datasets to provide nuanced and helpful responses.',
+  },
+  {
+    question: 'Can I use Nova AI for commercial projects?',
+    answer: 'Absolutely! Our Pro and Enterprise plans include commercial usage rights. You can use Nova AI for content creation, code generation, data analysis, and any other commercial applications.',
+  },
+  {
+    question: 'How does the message limit work?',
+    answer: 'Free users get 50 messages per day, which resets at midnight UTC. Pro and Enterprise users enjoy unlimited messages. Each message exchange (your prompt + AI response) counts as one message.',
+  },
+  {
+    question: 'Is my data secure and private?',
+    answer: 'Yes. We use end-to-end encryption for all conversations. Your data is never used for training without explicit consent. Enterprise plans include additional security features like data residency options and audit logs.',
+  },
+  {
+    question: 'Can I cancel my subscription anytime?',
+    answer: 'Of course. You can cancel your subscription at any time from your billing settings. You will continue to have access to premium features until the end of your current billing period.',
+  },
+  {
+    question: 'Do you offer an API for developers?',
+    answer: 'Yes, our Pro and Enterprise plans include API access with comprehensive documentation. You can integrate Nova AI into your own applications, workflows, and tools.',
+  },
+];
+
+export const PROMPT_CATEGORIES = [
+  { id: 'writing', name: 'Writing', icon: 'PenLine', count: 24 },
+  { id: 'coding', name: 'Coding', icon: 'Code', count: 36 },
+  { id: 'marketing', name: 'Marketing', icon: 'Megaphone', count: 18 },
+  { id: 'business', name: 'Business', icon: 'Briefcase', count: 15 },
+  { id: 'education', name: 'Education', icon: 'GraduationCap', count: 22 },
+  { id: 'creative', name: 'Creative', icon: 'Palette', count: 28 },
+];
+
+export const SAMPLE_CONVERSATIONS: ChatConversation[] = [
+  {
+    id: 'conv-1',
+    title: 'Building a React Component Library',
+    messages: [
+      {
+        id: 'msg-1',
+        role: 'user',
+        content: 'How do I build a reusable component library with React and TypeScript?',
+        timestamp: new Date(Date.now() - 3600000),
+        model: 'nova-pro',
+      },
+      {
+        id: 'msg-2',
+        role: 'assistant',
+        content: "Building a reusable component library is a great project! Here's a comprehensive guide:\n\n## 1. Project Setup\n\nStart by creating a new TypeScript project with the right tooling:\n\n```bash\nnpm create vite@latest my-components --template react-ts\ncd my-components\n```\n\n## 2. Component Architecture\n\nStructure your components with clear separation of concerns:\n\n```tsx\n// Button.tsx\nimport { forwardRef } from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\n\nconst buttonVariants = cva('inline-flex items-center justify-center', {\n  variants: {\n    variant: {\n      primary: 'bg-primary text-white',\n      secondary: 'bg-secondary text-secondary-foreground',\n    },\n    size: {\n      sm: 'h-8 px-3 text-sm',\n      md: 'h-10 px-4',\n      lg: 'h-12 px-6 text-lg',\n    },\n  },\n  defaultVariants: {\n    variant: 'primary',\n    size: 'md',\n  },\n});\n\ninterface ButtonProps extends VariantProps<typeof buttonVariants> {\n  children: React.ReactNode;\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(\n  ({ variant, size, children, ...props }, ref) => {\n    return (\n      <button\n        ref={ref}\n        className={buttonVariants({ variant, size })}\n        {...props}\n      >\n        {children}\n      </button>\n    );\n  }\n);\n```\n\n## 3. Key Principles\n\n| Principle | Description |\n|-----------|-------------|\n| **Composition** | Prefer composition over configuration |\n| **Accessibility** | Build with ARIA support from day one |\n| **Type Safety** | Leverage TypeScript generics for flexible APIs |\n| **Documentation** | Use Storybook for visual documentation |\n\nThis approach gives you a solid foundation for a production-ready component library.",
+        timestamp: new Date(Date.now() - 3590000),
+        model: 'nova-pro',
+        tokens: 486,
+      },
+    ],
+    model: 'nova-pro',
+    createdAt: new Date(Date.now() - 3600000),
+    updatedAt: new Date(Date.now() - 3590000),
+    isPinned: true,
+    isFavorite: true,
+    isArchived: false,
+    isDeleted: false,
+    tags: ['react', 'typescript', 'components'],
+  },
+  {
+    id: 'conv-2',
+    title: 'Design System Best Practices',
+    messages: [
+      {
+        id: 'msg-3',
+        role: 'user',
+        content: 'What are the best practices for creating a design system?',
+        timestamp: new Date(Date.now() - 86400000),
+        model: 'nova-pro',
+      },
+      {
+        id: 'msg-4',
+        role: 'assistant',
+        content: "Great question! Here are the key best practices for building an effective design system:\n\n### Foundation Layer\n- **Design Tokens**: Define colors, spacing, typography, and shadows as reusable tokens\n- **Typography Scale**: Create a consistent type hierarchy (h1-h6, body, caption)\n- **Color System**: Use semantic naming (primary, secondary, success, danger) over literal colors\n- **Spacing Scale**: Adopt an 8px grid system for consistent spacing\n\n### Component Layer\n- Start with atomic components (Button, Input, Badge)\n- Build composite components (Card, Dialog, Form)\n- Document every component with usage guidelines\n\n### Documentation\n- Maintain a living style guide\n- Include do's and don'ts for each component\n- Show real-world usage examples",
+        timestamp: new Date(Date.now() - 86300000),
+        model: 'nova-pro',
+        tokens: 312,
+      },
+    ],
+    model: 'nova-pro',
+    createdAt: new Date(Date.now() - 86400000),
+    updatedAt: new Date(Date.now() - 86300000),
+    isPinned: false,
+    isFavorite: false,
+    isArchived: false,
+    isDeleted: false,
+    tags: ['design', 'ui', 'system'],
+  },
+  {
+    id: 'conv-3',
+    title: 'API Rate Limiting Strategy',
+    messages: [
+      {
+        id: 'msg-5',
+        role: 'user',
+        content: 'How should I implement rate limiting for my API?',
+        timestamp: new Date(Date.now() - 172800000),
+        model: 'nova-fast',
+      },
+      {
+        id: 'msg-6',
+        role: 'assistant',
+        content: "Here's a comprehensive approach to API rate limiting:\n\n### Strategies\n\n1. **Token Bucket** - Allows burst traffic with a refill rate\n2. **Sliding Window** - More accurate than fixed window\n3. **Fixed Window** - Simple but may allow bursts at boundaries\n\n### Implementation Example\n\n```typescript\nimport rateLimit from 'express-rate-limit';\n\nconst limiter = rateLimit({\n  windowMs: 15 * 60 * 1000,\n  max: 100,\n  standardHeaders: true,\n  legacyHeaders: false,\n});\n\napp.use('/api/', limiter);\n```\n\n### Best Practices\n- Use Redis for distributed rate limiting\n- Return rate limit headers\n- Implement exponential backoff on client side",
+        timestamp: new Date(Date.now() - 172790000),
+        model: 'nova-fast',
+        tokens: 287,
+      },
+    ],
+    model: 'nova-fast',
+    createdAt: new Date(Date.now() - 172800000),
+    updatedAt: new Date(Date.now() - 172790000),
+    isPinned: false,
+    isFavorite: true,
+    isArchived: false,
+    isDeleted: false,
+    tags: ['api', 'backend', 'security'],
+  },
+  {
+    id: 'conv-4',
+    title: 'Machine Learning Model Comparison',
+    messages: [],
+    model: 'nova-pro',
+    createdAt: new Date(Date.now() - 259200000),
+    updatedAt: new Date(Date.now() - 259200000),
+    isPinned: false,
+    isFavorite: false,
+    isArchived: true,
+    isDeleted: false,
+    tags: ['ml', 'ai'],
+  },
+];
+
+export const SAMPLE_PROMPTS: Prompt[] = [
+  {
+    id: 'prompt-1',
+    title: 'Code Review Assistant',
+    content: 'Review the following code for potential bugs, performance issues, and best practice violations. Provide specific suggestions for improvement with code examples.',
+    category: 'coding',
+    isFavorite: true,
+    usageCount: 156,
+    createdAt: new Date(Date.now() - 86400000),
+    updatedAt: new Date(Date.now() - 86400000),
+    description: 'Get detailed code review with actionable feedback',
+  },
+  {
+    id: 'prompt-2',
+    title: 'Blog Post Writer',
+    content: 'Write a comprehensive, SEO-optimized blog post about [TOPIC]. Include an engaging introduction, H2/H3 subheadings, practical examples, and a compelling conclusion with a call-to-action.',
+    category: 'writing',
+    isFavorite: true,
+    usageCount: 243,
+    createdAt: new Date(Date.now() - 172800000),
+    updatedAt: new Date(Date.now() - 86400000),
+    description: 'Generate well-structured, SEO-friendly blog content',
+  },
+  {
+    id: 'prompt-3',
+    title: 'API Documentation Generator',
+    content: 'Generate comprehensive API documentation for the following endpoint including: description, parameters, request/response examples, error codes, and authentication requirements.',
+    category: 'coding',
+    isFavorite: false,
+    usageCount: 89,
+    createdAt: new Date(Date.now() - 259200000),
+    updatedAt: new Date(Date.now() - 172800000),
+    description: 'Auto-generate professional API documentation',
+  },
+  {
+    id: 'prompt-4',
+    title: 'Marketing Copy Generator',
+    content: 'Create compelling marketing copy for [PRODUCT/SERVICE] targeting [AUDIENCE]. Include a headline, subheadline, key benefits, social proof section, and a strong CTA.',
+    category: 'marketing',
+    isFavorite: false,
+    usageCount: 178,
+    createdAt: new Date(Date.now() - 345600000),
+    updatedAt: new Date(Date.now() - 86400000),
+    description: 'Generate high-converting marketing materials',
+  },
+  {
+    id: 'prompt-5',
+    title: 'SQL Query Optimizer',
+    content: 'Analyze the following SQL query for performance issues. Suggest optimizations including proper indexing, query restructuring, and explain the execution plan improvements.',
+    category: 'coding',
+    isFavorite: true,
+    usageCount: 67,
+    createdAt: new Date(Date.now() - 432000000),
+    updatedAt: new Date(Date.now() - 172800000),
+    description: 'Optimize SQL queries for better performance',
+  },
+  {
+    id: 'prompt-6',
+    title: 'Business Plan Outline',
+    content: 'Create a detailed business plan outline for [BUSINESS IDEA] including: executive summary, market analysis, competitive landscape, revenue model, marketing strategy, and financial projections.',
+    category: 'business',
+    isFavorite: false,
+    usageCount: 124,
+    createdAt: new Date(Date.now() - 518400000),
+    updatedAt: new Date(Date.now() - 259200000),
+    description: 'Structure your business plan professionally',
+  },
+];
+
+export const SAMPLE_NOTIFICATIONS: Notification[] = [
+  {
+    id: 'notif-1',
+    title: 'Welcome to Nova AI',
+    message: 'Start exploring with 50 free messages per day. Upgrade to Pro for unlimited access.',
+    type: 'info',
+    isRead: false,
+    createdAt: new Date(Date.now() - 3600000),
+  },
+  {
+    id: 'notif-2',
+    title: 'New Model Available',
+    message: 'Nova Vision is now available with advanced image understanding capabilities.',
+    type: 'success',
+    isRead: false,
+    createdAt: new Date(Date.now() - 86400000),
+  },
+  {
+    id: 'notif-3',
+    title: 'Usage Alert',
+    message: "You've used 80% of your daily message limit. Consider upgrading to Pro.",
+    type: 'warning',
+    isRead: false,
+    createdAt: new Date(Date.now() - 172800000),
+  },
+  {
+    id: 'notif-4',
+    title: 'Security Update',
+    message: "We've enhanced our security measures. Please review your account settings.",
+    type: 'info',
+    isRead: true,
+    createdAt: new Date(Date.now() - 259200000),
+  },
+];
+
+export const SIDEBAR_ITEMS = [
+  { id: 'new-chat', label: 'New Chat', icon: 'Plus' },
+  { id: 'dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
+  { id: 'chat-history', label: 'History', icon: 'Clock' },
+  { id: 'prompt-library', label: 'Prompt Library', icon: 'BookOpen' },
+  { id: 'favorites', label: 'Favorites', icon: 'Star' },
+  { id: 'archived', label: 'Archived', icon: 'Archive' },
+];
+
+export const SIDEBAR_BOTTOM_ITEMS = [
+  { id: 'settings', label: 'Settings', icon: 'Settings' },
+  { id: 'profile', label: 'Profile', icon: 'User' },
+  { id: 'billing', label: 'Billing', icon: 'CreditCard' },
+];
+
+export const CHAT_SUGGESTIONS = [
+  'Explain quantum computing in simple terms',
+  'Write a Python function to sort a list',
+  'Help me plan a marketing campaign',
+  'Debug my React component',
+  'Summarize this article for me',
+  'Create a meal plan for the week',
+];
+
+export const KEYBOARD_SHORTCUTS = [
+  { keys: ['⌘', 'K'], description: 'Open command palette' },
+  { keys: ['⌘', 'N'], description: 'New chat' },
+  { keys: ['⌘', 'B'], description: 'Toggle sidebar' },
+  { keys: ['⌘', '/'], description: 'Toggle right panel' },
+  { keys: ['⌘', 'Shift', 'S'], description: 'Toggle settings' },
+  { keys: ['Escape'], description: 'Close modal/drawer' },
+];
+
+export const SAMPLE_USER = {
+  id: 'user-1',
+  name: 'Alex Johnson',
+  email: 'alex@example.com',
+  avatar: undefined,
+  bio: 'Full-stack developer passionate about AI and building great products.',
+  role: 'pro' as const,
+  createdAt: new Date('2024-01-15'),
+  preferences: {
+    theme: 'dark' as const,
+    language: 'en',
+    notifications: true,
+    aiModel: 'nova-pro',
+    temperature: 0.7,
+    maxTokens: 4096,
+    responseStyle: 'balanced' as const,
+    sendWithEnter: true,
+    showTimestamps: true,
+  },
+};
